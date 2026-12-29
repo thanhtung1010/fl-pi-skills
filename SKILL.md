@@ -33,7 +33,7 @@ description: Build and style platform-independent Flutter UIs with the fl-pi des
 | Package | Role | Depends On |
 | :--- | :--- | :--- |
 | `fl_pi` | Umbrella re-export of all 9 packages below | All 9 packages |
-| `fl_pi_base` | `PiTheme`, `PiThemeScope`, tokens, `PiButton`, `PiIcon`, `PiText`, `PiBadge`, `PiCard`, `PiDivider`, `PiSpace`, `PiFlex`, `PiGrid`, `PiOverlay`, `PiSkeleton`, `PiSpinner` | none |
+| `fl_pi_base` | `PiTheme`/`PiThemeData`, `PiThemeScope`, `PiLocalizations` (`en`/`vi`), tokens, `PiButton`, `PiIcon`, `PiText`, `PiBadge`, `PiCard`, `PiDivider`, `PiSpace`, `PiFlex`, `PiGrid`, `PiOverlay`, `PiSkeleton`, `PiSpinner` | none |
 | `fl_pi_navigation` | `PiMenu`, `PiTabs`, `PiBreadcrumb`, `PiDropdown`, `PiPageHeader`, `PiAnchor`, `PiFloatButton`, `PiFloatButtonGroup` | `fl_pi_base` |
 | `fl_pi_data_entry` | `PiInput`, `PiTextarea`, `PiInputNumber`, `PiCurrencyInput`, `PiSelect`, `PiCheckbox`, `PiRadio`, `PiSwitch`, `PiSlider`, `PiSegmented`, `PiEditor`, `PiOtpInput`, `PiRate` | `fl_pi_base` |
 | `fl_pi_data_display` | `PiAvatar`, `PiTag`, `PiTooltip`, `PiPopover`, `PiCollapse`, `PiTimeline`, `PiTable`, `PiEmpty`, `PiSegmented`, `PiQr`, `PiSchedule`, `PiWatermark` | `fl_pi_base`, `fl_pi_data_entry` |
@@ -56,13 +56,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final PiTheme theme = PiTheme.light(
+    final PiThemeData theme = PiThemeData.light(
       preset: PiPreset.modern, // or PiPreset.pixel
       density: PiDensity.standard, // compact | standard | comfortable
     );
     return WidgetsApp(
       title: 'fl-pi App',
       color: theme.colors.primary,
+      supportedLocales: PiLocalizations.supportedLocales,
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        PiLocalizations.delegate,
+        DefaultWidgetsLocalizations.delegate,
+      ],
       pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) =>
           PageRouteBuilder<T>(
             settings: settings,
@@ -88,7 +93,12 @@ class MyApp extends StatelessWidget {
 
 Load only the reference file relevant to the current task:
 
-- **Theme engine, presets, density, and tokens:** read `references/theme-and-presets.md`
+- **Theme engine, presets, seed customization, `PiLocalizations`, density, and tokens:** read `references/theme-and-presets.md`
 - **Base primitives, layout, icons, and navigation (`fl_pi_base`, `fl_pi_navigation`):** read `references/base-and-navigation.md`
 - **Form inputs, rich controls, and data displays (`fl_pi_data_entry`, `fl_pi_data_display`):** read `references/data-entry-and-display.md`
 - **Feedback overlays, Vietnam geo pickers, and standalone packages (`fl_pi_feedback`, `fl_pi_geo`, `fl_pi_command`, `fl_pi_transfer`, `fl_pi_tour`):** read `references/feedback-geo-overlays.md`
+
+## Interactive Docs, Theme Builder & Screen Templates
+
+- **Theme Builder:** Customize `PiPreset`, `PiDensity`, primary/surface seed colors (`PiColorPalette.withSeed`), and corner radii (`PiRadii.scaled`) live at `https://fl-pi.tfe.id.vn/docs/theme-builder` and copy ready-to-paste `PiThemeData(...)` Dart snippets.
+- **Screen Templates:** Multi-package recipes (`Admin Dashboard`, `Mobile Checkout with PiGeo`, and `Onboarding Flow with PiTour`) at `https://fl-pi.tfe.id.vn/docs/templates`.

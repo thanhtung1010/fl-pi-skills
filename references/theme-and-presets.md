@@ -102,3 +102,37 @@ Prebuilt palettes: `piLightModernColors`, `piDarkModernColors`, `piLightPixelCol
 
 - `theme.typography` exposes `h1` (36/44), `h2` (28/36), `h3` (20/28), `body` (14/20), `caption` (12/16), and `code` (12/16 mono).
 - Use `piNormalizedTextHeightBehavior` (applied automatically by `PiText`) to eliminate vertical ascent/descent drift when aligning icons and labels on the `4px` grid.
+
+## Customizing Seed Colors & Corner Radii (`PiThemeData` / Theme Builder)
+
+`PiThemeData` is a type alias for `PiTheme`. Derive a custom palette and proportional radius scale cleanly with `PiThemeData.fromSeed(...)`, `PiColorPalette.withSeed(...)`, and `PiRadii.scaled(...)`:
+
+```dart
+final PiThemeData theme = PiThemeData.fromSeed(
+  brightness: Brightness.light,
+  preset: PiPreset.modern,
+  density: PiDensity.standard,
+  primaryColor: const Color(0xFF0284C7),
+  surfaceColor: const Color(0xFFFFFFFF),
+  borderRadius: 10,
+);
+```
+
+Try live presets and copy generated `PiThemeData(...)` snippets in the interactive **Theme Builder** (`https://fl-pi.tfe.id.vn/docs/theme-builder`).
+
+## Localization (`PiLocalizations`)
+
+`fl_pi_base` exports `PiLocalizations` and `PiLocalizations.delegate` with built-in English (`en`) and Vietnamese (`vi`) strings covering `PiTable` pagination, `PiEmpty` states, `PiTransfer` dual lists, `PiSchedule` views/weekdays, `PiCommandPalette` hints, `PiTour` step controls, and `PiGeo` address/coordinate placeholders.
+
+```dart
+WidgetsApp(
+  supportedLocales: PiLocalizations.supportedLocales,
+  localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+    PiLocalizations.delegate,
+    DefaultWidgetsLocalizations.delegate,
+  ],
+  // ...
+)
+```
+
+Read active strings via `PiLocalizations.of(context)` or `context.piL10n`. If an app does not register `PiLocalizations.delegate`, `PiLocalizations.of(context)` falls back gracefully to English (`PiLocalizations.en`).
