@@ -1,0 +1,94 @@
+---
+name: fl-pi
+description: Build and style platform-independent Flutter UIs with the fl-pi design system (10 modular pub.dev packages). Use when creating, editing, or reviewing Flutter widgets using fl_pi, PiThemeScope, Modern or Pixel presets, 4px density scaling, rich forms (PiInput, PiEditor, PiOtpInput, PiRate), data displays (PiTable, PiQr, PiSchedule, PiWatermark), overlays (PiCommandPalette, PiTour, PiTransfer), or Vietnamese 2-tier/3-tier geographic pickers (fl_pi_geo).
+---
+
+# fl-pi — Flutter Design System Skill
+
+`fl-pi` is a platform-independent Flutter UI widget library (`10` modular packages on `pub.dev`) built directly on `package:flutter/widgets.dart` with zero Material/Cupertino lock-in, a strict `4px` density grid, and dual **Modern** / **Pixel** visual presets across Light and Dark modes.
+
+## Non-Negotiable Rules (Anti-Hallucination Guardrails)
+
+1. **Always use Flutter-idiomatic `Widget` terminology.**
+   - Refer to UI building blocks as **widgets** (`StatelessWidget`, `StatefulWidget`, `BuildContext`, `InheritedWidget`). Never use Angular/web terminology ("component", "directive", "signal", "CSS class").
+2. **Never import `package:flutter/material.dart` for `fl-pi` widgets.**
+   - All `fl-pi` primitives render directly on `package:flutter/widgets.dart` inside `WidgetsApp` + `PiThemeScope`. Only import `package:flutter/widgets.dart` and `package:fl_pi/...` (or the specific `fl_pi_*` package).
+3. **Never import removed or deprecated standalone packages.**
+   - **Removed packages (do NOT exist):** `fl_pi_calculator`, `fl_pi_calendar`.
+   - **Deprecated/consolidated standalone packages (do NOT import):** `fl_pi_qr`, `fl_pi_editor`, `fl_pi_otp_input`, `fl_pi_rate`, `fl_pi_watermark`, `fl_pi_schedule`.
+   - Use their consolidated homes instead:
+     - `PiEditor`, `PiOtpInput`, `PiRate` → `package:fl_pi_data_entry/fl_pi_data_entry.dart`
+     - `PiQr`, `PiSchedule`, `PiWatermark` → `package:fl_pi_data_display/fl_pi_data_display.dart`
+     - Or import the umbrella package `package:fl_pi/fl_pi.dart`.
+4. **Use exact public Dart identifiers.**
+   - The QR Code widget is `PiQr` (not `PiQrCode`).
+   - Default density is `PiDensity.standard` (not `PiDensity.default`).
+   - Always resolve colors, radii, borders, shadows, spacing, motion, and typography via `context.piTheme` — never hardcode `Color(0xFF...)` inside widget `build()` methods.
+5. **Maintain performance & disposal hygiene.**
+   - Prefer `const` constructors and `const` collections.
+   - Dispose every `AnimationController`, `FocusNode`, `TextEditingController`, `ScrollController`, `Timer`, and `StreamSubscription` in `State.dispose()`.
+
+## The 10 Official Packages
+
+| Package | Role | Depends On |
+| :--- | :--- | :--- |
+| `fl_pi` | Umbrella re-export of all 9 packages below | All 9 packages |
+| `fl_pi_base` | `PiTheme`, `PiThemeScope`, tokens, `PiButton`, `PiIcon`, `PiText`, `PiBadge`, `PiCard`, `PiDivider`, `PiSpace`, `PiFlex`, `PiGrid`, `PiOverlay`, `PiSkeleton`, `PiSpinner` | none |
+| `fl_pi_navigation` | `PiMenu`, `PiTabs`, `PiBreadcrumb`, `PiDropdown`, `PiPageHeader`, `PiAnchor`, `PiFloatButton`, `PiFloatButtonGroup` | `fl_pi_base` |
+| `fl_pi_data_entry` | `PiInput`, `PiTextarea`, `PiInputNumber`, `PiCurrencyInput`, `PiSelect`, `PiCheckbox`, `PiRadio`, `PiSwitch`, `PiSlider`, `PiSegmented`, `PiEditor`, `PiOtpInput`, `PiRate` | `fl_pi_base` |
+| `fl_pi_data_display` | `PiAvatar`, `PiTag`, `PiTooltip`, `PiPopover`, `PiCollapse`, `PiTimeline`, `PiTable`, `PiEmpty`, `PiSegmented`, `PiQr`, `PiSchedule`, `PiWatermark` | `fl_pi_base`, `fl_pi_data_entry` |
+| `fl_pi_feedback` | `PiAlert`, `PiToast`, `PiNotification`, `PiModal`/`PiDialog`, `PiDrawer`, `PiProgress`, `PiPopconfirm` | `fl_pi_base` |
+| `fl_pi_geo` | `PiAddressPicker` (VN 2-tier), `PiVnAddressConverter` (3-tier → 2-tier), `PiCascader`, `PiGeoPicker` | `fl_pi_base`, `fl_pi_data_entry` |
+| `fl_pi_command` | `PiCommandPalette`, `PiCommandShortcut`, `showPiCommandPalette` (`Cmd+K` / `Ctrl+K`) | `fl_pi_base`, `fl_pi_data_entry` |
+| `fl_pi_transfer` | `PiTransfer` dual-list shuttle widget | `fl_pi_base`, `fl_pi_data_entry` |
+| `fl_pi_tour` | `PiTour`, `PiTourStep` spotlight onboarding overlay | `fl_pi_base` |
+
+## Minimal App Bootstrap
+
+```dart
+import 'package:fl_pi/fl_pi.dart';
+import 'package:flutter/widgets.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final PiTheme theme = PiTheme.light(
+      preset: PiPreset.modern, // or PiPreset.pixel
+      density: PiDensity.standard, // compact | standard | comfortable
+    );
+    return WidgetsApp(
+      title: 'fl-pi App',
+      color: theme.colors.primary,
+      pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) =>
+          PageRouteBuilder<T>(
+            settings: settings,
+            pageBuilder: (_, __, ___) => builder(context),
+          ),
+      builder: (BuildContext context, Widget? child) => PiThemeScope(
+        theme: theme,
+        child: DefaultTextStyle(
+          style: theme.typography.body.copyWith(color: theme.colors.text),
+          child: ColoredBox(
+            color: theme.colors.bg,
+            child: child ?? const SizedBox.shrink(),
+          ),
+        ),
+      ),
+      home: const HomePage(),
+    );
+  }
+}
+```
+
+## Progressive Disclosure References
+
+Load only the reference file relevant to the current task:
+
+- **Theme engine, presets, density, and tokens:** read `references/theme-and-presets.md`
+- **Base primitives, layout, icons, and navigation (`fl_pi_base`, `fl_pi_navigation`):** read `references/base-and-navigation.md`
+- **Form inputs, rich controls, and data displays (`fl_pi_data_entry`, `fl_pi_data_display`):** read `references/data-entry-and-display.md`
+- **Feedback overlays, Vietnam geo pickers, and standalone packages (`fl_pi_feedback`, `fl_pi_geo`, `fl_pi_command`, `fl_pi_transfer`, `fl_pi_tour`):** read `references/feedback-geo-overlays.md`
