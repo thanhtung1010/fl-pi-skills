@@ -9,7 +9,7 @@ All widgets in both packages are built directly on `package:flutter/widgets.dart
 Import `package:fl_pi_base/fl_pi_base.dart` (or `package:fl_pi/fl_pi.dart`).
 
 ### `PiButton`
-Interactive button with hover, tactile press, keyboard focus ring, `Enter`/`Space` activation, and inline `PiSpinner` loading state.
+Interactive button with hover, tactile press, keyboard focus ring, `Enter`/`Space` activation, and inline `PiSpinner` loading state. Maximum height is strictly capped at `40.0` (`sm: 32.0`, `md: 36.0`, `lg: 40.0`).
 - **Variants (`PiButtonVariant`):** `primary`, `secondary`, `outline`, `ghost`, `danger`, `dashed`, `link`
 - **Sizes (`PiButtonSize`):** `sm`, `md`, `lg`
 - **Shapes (`PiButtonShape`):** `standard`, `round`, `circle`
@@ -41,7 +41,7 @@ Standalone status pill, numeric overflow counter (`overflowCount: 99`), or corne
 - **Key props:** `label`, `count`, `overflowCount`, `showZero`, `dotOnly`, `showDot`, `child`
 
 ### `PiCard`
-Structured surface container with `body` plus optional `cover`, `header`, `title`, `extra`, `footer`, `size` (`PiCardSize.sm` / `md`), `bordered`, `elevated`, `hoverable`, `onTap`, `padding`.
+Structured surface container with `body` plus optional `cover`, `header`, `title`, `extra`, `footer`, `size` (`PiCardSize.sm` / `md`), `bordered`, `elevated`, `hoverable`, `onTap`, `padding`. Defaults to `EdgeInsets.all(12)` on header, body, and footer when `padding` is omitted.
 
 ### `PiDivider`
 Horizontal or vertical separator (`PiDividerOrientation.horizontal` / `vertical`) with `PiDividerVariant` (`solid`, `dashed`, `dotted`), optional `label` / `labelWidget`, `labelAlignment` (`start`, `center`, `end`), `thickness`, `verticalLength`.
@@ -69,9 +69,9 @@ PiGrid(
 ### `PiOverlay` & `PiPortal`
 Anchored overlay positioning engine with automatic viewport clamping and collision flipping across 12 `PiOverlayPlacement` values (`top`, `topStart`, `topEnd`, `bottom`, `bottomStart`, `bottomEnd`, `left`, `leftStart`, `leftEnd`, `right`, `rightStart`, `rightEnd`).
 
-### `PiSkeleton` & `PiSpinner`
+### `PiSkeleton` & `PiSpinner` / `PiSpin`
 - `PiSkeleton`: repaint-isolated shimmer placeholder (`PiSkeletonShape` variants, `width`, `height`, `animated`).
-- `PiSpinner`: loading indicator (`PiSpinnerSize.sm` / `md` / `lg`, `tip`, `loading`, optional `child` overlay).
+- `PiSpinner` (alias `PiSpin`): loading indicator (`PiSpinnerSize.sm` / `md` / `lg`, `tip`, `loading` / `spinning`, optional `child` overlay) with smooth `AnimatedOpacity` fade transition and zero layout shift when toggling `spinning`.
 
 ---
 
@@ -80,7 +80,7 @@ Anchored overlay positioning engine with automatic viewport clamping and collisi
 Import `package:fl_pi_navigation/fl_pi_navigation.dart` (or `package:fl_pi/fl_pi.dart`).
 
 ### `PiMenu`
-Collapsible sidebar/tree navigation menu with crisp active indicator bars, section groups, dividers, badges, and collapsed icon-rail mode.
+Collapsible sidebar/tree navigation menu with a smoothly gliding active indicator bar (`AnimatedPositioned` using `PiMotion.normal` & `PiMotion.easeStandard`), section groups, dividers, badges, and collapsed icon-rail mode.
 - **Item types (`PiMenuItemType`):** `item`, `group`, `divider`
 - **Item model:** `PiMenuItem(id:, label:, type:, icon:, badge:, disabled:, children:)`
 - **Key props:** `items`, `selectedId`, `onSelect`, `collapsed`, `inline`, `expandedWidth`, `collapsedWidth`, `initialExpandedIds`, `expandedIds`, `onExpandedIdsChanged`, `onCollapsedParentTap`, `bordered`, `transparent`, `padding`
@@ -116,11 +116,9 @@ Hierarchical navigation trail with optional middle-item collapsing (`maxItems`).
 - **Separators (`PiBreadcrumbSeparator`):** `chevron`, `slash` (or `customSeparator`)
 - **Item model:** `PiBreadcrumbItem(label:, icon:, disabled:, onTap:)`
 
-### `PiDropdown`
-Anchored action menu powered by `PiOverlay` with shortcuts, icons, dividers, disabled items, and danger styling.
-- **Item model:** `PiDropdownItem(id:, label:, icon:, shortcut:, disabled:, danger:, dividerBefore:)`
-- **Key props:** `items`, `onSelect`, `child`, `placement`, `menuWidth`, `closeOnSelect`, `disabled`
-- Helper icon widget: `PiDropdownChevron`.
+### `PiDropdown` & `PiContextMenu`
+- `PiDropdown`: Anchored action menu powered by `PiOverlay` with symmetric float-in/float-out exit animation, shortcuts, icons, dividers, disabled items, and danger styling (`PiDropdownItem`, `PiDropdownChevron`).
+- `PiContextMenu` & `showPiContextMenu`: Right-click / long-press floating context menu with symmetric float-in and float-out exit animation before removing the overlay entry.
 
 ### `PiPageHeader`
 Structured page header with `title`, `subTitle`, `showBack`, `onBack`, `breadcrumb`, `tags`, `extra`, `footer`, `bordered`.

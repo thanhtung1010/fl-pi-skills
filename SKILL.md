@@ -33,12 +33,12 @@ description: Build and style platform-independent Flutter UIs with the fl-pi des
 | Package | Role | Depends On |
 | :--- | :--- | :--- |
 | `fl_pi` | Umbrella re-export of all 9 packages below | All 9 packages |
-| `fl_pi_base` | `PiTheme`/`PiThemeData`, `PiThemeScope`, `PiLocalizations` (`en`/`vi`), tokens, `PiButton`, `PiIcon`, `PiText`, `PiBadge`, `PiCard`, `PiDivider`, `PiSpace`, `PiFlex`, `PiGrid`, `PiOverlay`, `PiSkeleton`, `PiSpinner` | none |
-| `fl_pi_navigation` | `PiMenu`, `PiTabs`, `PiBreadcrumb`, `PiDropdown`, `PiPageHeader`, `PiAnchor`, `PiFloatButton`, `PiFloatButtonGroup` | `fl_pi_base` |
-| `fl_pi_data_entry` | `PiInput`, `PiTextarea`, `PiInputNumber`, `PiCurrencyInput`, `PiSelect`, `PiCheckbox`, `PiRadio`, `PiSwitch`, `PiSlider`, `PiSegmented`, `PiEditor`, `PiOtpInput`, `PiRate` | `fl_pi_base` |
-| `fl_pi_data_display` | `PiAvatar`, `PiTag`, `PiTooltip`, `PiPopover`, `PiCollapse`, `PiTimeline`, `PiTable`, `PiEmpty`, `PiSegmented`, `PiQr`, `PiSchedule`, `PiWatermark` | `fl_pi_base`, `fl_pi_data_entry` |
-| `fl_pi_feedback` | `PiAlert`, `PiToast`, `PiNotification`, `PiModal`/`PiDialog`, `PiDrawer`, `PiProgress`, `PiPopconfirm` | `fl_pi_base` |
-| `fl_pi_geo` | `PiAddressPicker` (VN 2-tier), `PiVnAddressConverter` (3-tier → 2-tier), `PiCascader`, `PiGeoPicker` | `fl_pi_base`, `fl_pi_data_entry` |
+| `fl_pi_base` | `PiTheme`/`PiThemeData`, `PiThemeScope`, `PiMotion`, `PiLocalizations` (`en`/`vi`), ISO 8601 date-time utils (`PiDateValueFormat`, `formatIsoWithOffset`, `formatDateValue`, `parseIsoOrDate`), `PiButton` (max `40px`), `PiIcon`, `PiText`, `PiBadge`, `PiCard` (default `12px` padding), `PiDivider`, `PiSpace`, `PiFlex`, `PiGrid`, `PiOverlay`, `PiSkeleton`, `PiSpinner`/`PiSpin` | none |
+| `fl_pi_navigation` | `PiMenu` (gliding indicator), `PiTabs`, `PiBreadcrumb`, `PiDropdown`, `PiContextMenu`, `PiPageHeader`, `PiAnchor`, `PiFloatButton`, `PiFloatButtonGroup` | `fl_pi_base` |
+| `fl_pi_data_entry` | `PiInput`, `PiTextarea`, `PiInputNumber`, `PiCurrencyInput`, `PiSelect` (`loading`, `40px` rows), `PiAutocomplete`, `PiDatePicker`, `PiDateRangePicker`, `PiTimePicker`, `PiTreeSelect` (`allowSelectParent`), `PiColorPicker`, `PiTagInput`, `PiCheckbox`, `PiRadio`, `PiSwitch`, `PiSlider`, `PiSegmented`, `PiEditor`, `PiOtpInput`, `PiRate` | `fl_pi_base` |
+| `fl_pi_data_display` | `PiAvatar`, `PiTag`, `PiTooltip`, `PiPopover`, `PiCollapse`, `PiTimeline`, `PiTable`, `PiPagination`, `PiCarousel` (`450ms`), `PiTree`, `PiEmpty`, `PiSegmented`, `PiQr`, `PiSchedule` (ISO 8601), `PiWatermark` | `fl_pi_base`, `fl_pi_data_entry` |
+| `fl_pi_feedback` | `PiAlert`, `PiToast`, `PiMessage`, `PiNotification`, `PiModal`/`PiDialog` (`maskClosable`), `PiDrawer`, `PiProgress`, `PiPopconfirm` | `fl_pi_base` |
+| `fl_pi_geo` | `PiCountrySelect` (249), `PiNationalitySelect` (243), `PiPhoneInput` (offline E.164/AsYouType), `PiAddress`/`PiAddressInput` (34 VN provinces / 3,321 wards), `PiVnAddressConverter` (63/696/10,035 side-by-side), `PiAddressPicker`, `PiCascader`, `PiGeoPicker` | `fl_pi_base`, `fl_pi_data_entry` |
 | `fl_pi_command` | `PiCommandPalette`, `PiCommandShortcut`, `showPiCommandPalette` (`Cmd+K` / `Ctrl+K`) | `fl_pi_base`, `fl_pi_data_entry` |
 | `fl_pi_transfer` | `PiTransfer` dual-list shuttle widget | `fl_pi_base`, `fl_pi_data_entry` |
 | `fl_pi_tour` | `PiTour`, `PiTourStep` spotlight onboarding overlay | `fl_pi_base` |

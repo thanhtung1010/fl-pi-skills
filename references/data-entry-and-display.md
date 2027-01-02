@@ -31,10 +31,22 @@ PiCurrencyInput(
 ```
 
 ### `PiSelect`
-Searchable single or multi-select dropdown backed by `PiOverlay`.
-- Model: `PiSelectOption<T>(value:, label:, group:, disabled:)`
+Searchable single or multi-select dropdown backed by `PiOverlay` (`matchTargetWidth: true`, `optionHeight: 40.0`, virtualized `ListView.builder`, exact `40.0` `md` single-select trigger height, `minHeight: 40.0` wrapping in multi-select).
+- Model: `PiSelectOption<T>(value:, label:, group:, disabled:, searchText:)`
 - Single mode: `value`, `onChanged`. Multi mode: `multiple: true`, `values`, `onMultiChanged`.
-- Props: `label`, `placeholder`, `hintText`, `errorText`, `searchable`, `allowClear`, `disabled`.
+- Props: `label`, `placeholder`, `hintText`, `errorText`, `searchable`, `allowClear`, `loading` (renders inline `PiSpinner` inside trigger), `readOnly`, `status`, `size`, `disabled`, `optionBuilder`, `selectedBuilder`, `triggerBuilder`.
+
+### `PiDatePicker`, `PiDateRangePicker` & `PiTimePicker` (ISO 8601 Default)
+All three enforce exact `40.0` `md` height (`sm: 32, md: 40, lg: 44`), default `valueFormat` to `PiDateValueFormat.iso` (`YYYY-MM-DDTHH:mm:ss±HH:mm`), accept both full ISO 8601 and `YYYY-MM-DD` / `HH:mm`, and display readable text in the input.
+- `PiDatePicker`: `value`, `onChanged`, `valueFormat`, `editable`, `allowClear`, `minDate`, `maxDate`, `presets`.
+- `PiDateRangePicker`: `value: PiDateRangeValue`, `onChanged`, `valueFormat`, `editable` (default `true`), `PiIcons.arrowRight` separator, outside-tap dismiss, auto-close on range completion, decoupled left/right calendar month/year navigation, and single horizontal row across breakpoints (`2` calendar icons on `>= md`, `1` leading calendar icon at start on `< md`).
+- `PiTimePicker`: `value`, `onChanged`, `valueFormat`, `showSeconds`, `hourStep`, `minuteStep`, `secondStep`, `allowClear`.
+
+### `PiTreeSelect`, `PiAutocomplete`, `PiColorPicker` & `PiTagInput`
+- `PiTreeSelect`: exact `40.0` `md` height, `nodes: List<PiTreeSelectNode>`, `allowSelectParent` (default `false` — tapping a parent expands/collapses it unless `allowSelectParent: true`), reliable collapse on tap, searchable.
+- `PiAutocomplete`: exact `40.0` `md` height, `options: List<PiAutocompleteOption>`, `40.0` option rows.
+- `PiColorPicker`: exact `40.0` `md` height, swatch preview + hex popover.
+- `PiTagInput`: `minHeight: 40.0` (`md`) wrapping chip input.
 
 ### `PiCheckbox`, `PiRadio`, `PiSwitch`, `PiSlider`, `PiSegmented`
 - `PiCheckbox` (`checked`, `indeterminate`, `onChanged`, `label`, `description`, `size: PiCheckboxSize.sm/md`, `hasError`) & `PiCheckboxGroup<T>` (`options: List<PiCheckboxOption<T>>`, `values`, `onChanged`, `direction`).
@@ -73,10 +85,13 @@ Star/icon rating control with half-star precision, hover previews, tooltips, cle
 
 Import `package:fl_pi_data_display/fl_pi_data_display.dart` (or `package:fl_pi/fl_pi.dart`).
 
-### `PiTable<T>`
-Typed data table with sortable columns, numeric right-alignment, striped/bordered styling, loading skeletons, `PiEmpty` empty state, and built-in pagination.
-- Column model: `PiTableColumn<T>(key:, title:, cellBuilder:, sortable:, sortCompare:, flex:, isNumeric:, alignment:)`
-- Table props: `columns`, `rows`, `striped`, `bordered`, `loading`, `showPagination`, `pageSize`, `emptyTitle`, `emptyDescription`, `onRowTap`.
+### `PiTable<T>` & `PiPagination`
+- `PiTable<T>`: Typed data table with sortable columns, numeric right-alignment, striped/bordered styling, loading skeletons, `PiEmpty` empty state, and responsive `PiPagination`.
+- `PiPagination`: Keeps total/page-size info visible across all breakpoints while adapting page controls to numbered pages on `>= 1024px`, `< Prev {page}/{total} Next >` on `md` (`640..1023px`), and `< {page}/{total} >` on `sm` (`< 640px`).
+
+### `PiCarousel` & `PiTree`
+- `PiCarousel`: Smooth slide carousel with default `transitionDuration: Duration(milliseconds: 450)`, configurable `curve`, `autoplay`, `pauseOnHover`, `loop`, arrows, and dots.
+- `PiTree`: Expandable tree (`PiTreeNode`) with `selectable` and `checkable` modes — suppresses single-row purple selection highlight when `checkable: true`.
 
 ### `PiAvatar` & `PiAvatarGroup`
 - `PiAvatar`: `src`, `text` (auto-initials via `piAvatarInitials`), `icon`, `size` (`PiAvatarSize.sm/md/lg/xl`), `shape` (`circle`/`square`), `tone` (`standard`/`primary`/`success`/`warning`/`danger`/`info`), `status` (`online`/`busy`/`away`/`offline`).
@@ -107,7 +122,7 @@ PiQr(
 ```
 
 ### `PiSchedule` (Consolidated in `fl_pi_data_display`)
-Multi-view event scheduler (`PiScheduleView`: `day`, `week`, `month`, `agenda`) with overlapping column layout, all-day strips, and a live current-time line.
+Multi-view event scheduler (`PiScheduleView`: `day`, `week`, `month`, `agenda`) with overlapping column layout, all-day strips, live current-time line, and default ISO 8601 output (`valueFormat = PiDateValueFormat.iso`, `initialDateString`, `PiScheduleEvent.fromIso(...)`, `onDateChanged`, `onSlotTapFormatted`).
 - Event model: `PiScheduleEvent(id:, title:, start:, end:, description:, allDay:, category:, tone: PiScheduleEventTone.primary/success/warning/danger/info)`
 - Props: `events`, `initialDate`, `initialView`, `startHour`, `endHour`, `hourHeight`, `gridHeight`, `showCurrentTime`, `onEventTap`, `onSlotTap`.
 

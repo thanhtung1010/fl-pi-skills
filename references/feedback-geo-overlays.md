@@ -11,29 +11,21 @@ Import `package:fl_pi_feedback/fl_pi_feedback.dart` (or `package:fl_pi/fl_pi.dar
 ### `PiAlert`
 Inline status banner (`PiAlertType`: `info`, `success`, `warning`, `danger`) with `title`, `description`, `showIcon`, `icon`, `closable`, `onClose`, `banner`, `action`.
 
-### `PiToast` & `PiNotification`
-Imperative root-overlay toast & notification queue with auto-dismiss timers, pause-on-hover, and configurable `maxStack`.
+### `PiToast`, `PiMessage` & `PiNotification`
+Imperative root-overlay (`Overlay.maybeOf(context, rootOverlay: true)`) feedback queue rendering above sticky headers and app bars with clean `PiMotion` enter/exit animations, auto-dismiss timers, pause-on-hover, and configurable `maxStack`.
 - Enums: `PiToastType` (`info`, `success`, `warning`, `danger`, `loading`), `PiToastPlacement` (`top`, `topLeft`, `topRight`, `bottom`, `bottomLeft`, `bottomRight`).
-- Methods: `PiToast.show(context, title:, ...)`, `PiToast.info(...)`, `PiToast.success(...)`, `PiToast.warning(...)`, `PiToast.danger(...)`, `PiToast.loading(...)`, `PiToast.dismiss(id)`, `PiToast.dismissAll()`.
-- Rich notifications: `PiNotification.show(...)`, `PiNotification.info/success/warning/danger(...)`, `PiNotification.dismiss(id)`.
+- `PiMessage`: lightweight top-anchored messages (`PiMessage.info/success/warning/error/loading`, `dismiss`, `dismissAll`).
+- `PiToast`: `show`, `info`, `success`, `warning`, `danger`, `loading`, `dismiss`, `dismissAll`.
+- `PiNotification`: rich notifications with description & action button (`show`, `info`, `success`, `warning`, `danger`, `dismiss`).
 
 ### `PiModal` / `PiDialog` & Helpers
 `PiDialog` is a `typedef` for `PiModal`.
-- `showPiDialog<T>(context:, builder:, barrierDismissible:)` / `showPiModal<T>(...)` — opens a centered modal route with backdrop scrim, focus trapping, and `Escape` dismissal.
-- `showPiConfirmDialog(context:, title:, body:, confirmText:, cancelText:, danger:)` — returns `Future<bool?>`.
-
-```dart
-final bool? confirmed = await showPiConfirmDialog(
-  context: context,
-  title: 'Delete project?',
-  body: const PiText('This action cannot be undone.'),
-  confirmText: 'Delete',
-  danger: true,
-);
-```
+- `PiModal.maskClosable` (`bool`, default `true`): controls whether clicking the backdrop dismisses the modal.
+- `showPiDialog<T>(context:, builder:, maskClosable:, barrierDismissible:)` / `showPiModal<T>(...)` — opens a centered modal route with synchronized backdrop + panel animation, focus trapping, and `Escape` dismissal.
+- `showPiConfirmDialog(context:, title:, body:, confirmText:, cancelText:, danger:, maskClosable:)` — returns `Future<bool?>`.
 
 ### `PiDrawer` & `showPiDrawer`
-Slide-in edge panel (`PiDrawerPlacement`: `left`, `right`, `top`, `bottom`) with `title`, `body`, `extra`, `header`, `footer`, `extent`, `closable`, `onClose`. Open via `showPiDrawer<T>(context:, placement:, builder:)`.
+Slide-in edge panel (`PiDrawerPlacement`: `left`, `right`, `top`, `bottom`) with synchronized backdrop + panel enter/exit animation (zero screen flash), `maskClosable` (default `true`), `title`, `body`, `extra`, `header`, `footer`, `extent`, `closable`, `onClose`. Open via `showPiDrawer<T>(context:, placement:, maskClosable:, builder:)`.
 
 ### `PiProgress` & `PiPopconfirm`
 - `PiProgress`: `percent` (`0..100`), `type` (`PiProgressType.linear` / `circular`), `status` (`PiProgressStatus.standard` / `success` / `warning` / `danger`), `size` (`sm`, `md`, `lg`), `indeterminate`, `showInfo`, `label`.
@@ -41,40 +33,26 @@ Slide-in edge panel (`PiDrawerPlacement`: `left`, `right`, `top`, `bottom`) with
 
 ---
 
-## `fl_pi_geo` Widgets (Vietnam 2-Tier & Legacy Converter)
+## `fl_pi_geo` Widgets (Full Datasets, `PiSelect` Reuse & Vietnam 2-Tier / 3-Tier)
 
 Import `package:fl_pi_geo/fl_pi_geo.dart` (or `package:fl_pi/fl_pi.dart`).
 
-### `PiAddressPicker`
-Post-2025 Vietnam 2-tier administrative picker (`Province/City` → `Ward/Commune` + street line + live formatted preview).
-- Locale (`PiGeoLocale`): `PiGeoLocale.vi` or `PiGeoLocale.en`.
-- Value model: `PiAddressValue(countryCode: 'VN', provinceCode:, provinceName:, wardCode:, wardName:, street:)`.
-- Dataset constant: `piVnNewProvinces` (`List<PiVnProvince>`).
-- Helpers: `findPiVnProvince(code)`, `formatPiAddressValue(value, locale:)`.
+Complete real pure-Dart datasets (zero stubs):
+- **249** ISO-3166-1 countries (`piCountries`, **243** selectable nationalities via `getPiNationalities()`, EN/VI names & demonyms, dial codes, Unicode flags) + offline phone formatting/validation rules (`piPhoneRulesByCountry`).
+- **34** Vietnam post-2025 provinces/cities & **3,321** wards/communes/special zones (`piVnNewProvinces`, EN/VI).
+- **63** legacy provinces, **696** legacy districts, & **10,035** legacy-to-2025 mappings (`piVnOldProvinces`, `piVnAddressMappings`), supporting both ward-level and district-level fallback conversion via `convertPiVnOldToNew(...)`.
 
-```dart
-PiAddressPicker(
-  value: address,
-  locale: PiGeoLocale.vi,
-  showStreet: true,
-  showFormattedPreview: true,
-  onChanged: (PiAddressValue next) => setState(() => address = next),
-)
-```
+All 5 geo widgets reuse `PiSelect` (`searchable: true`, full trigger-width dropdown alignment, `40.0` option row height, exact `40.0` `md` trigger height) and expose `loading: bool` (default `false`) rendering an inline spinner inside the `40.0` trigger:
 
-### `PiVnAddressConverter`
-Converts legacy 3-tier Vietnam addresses (`Province / District / Ward`, backed by `piVnOldProvinces` & `piVnAddressMappings`) into post-2025 2-tier `PiAddressValue` records.
-- Props: `initialOldPath` (default `['79', '760', '26734']`), `locale`, `onConverted`.
-- Helper: `findPiVnMapping(oldProvinceCode:, oldDistrictCode:, oldWardCode:)`.
+1. **`PiCountrySelect`:** `value`, `onChanged`, `preferredCountries`, `locale`, `showFlag`, `showDialCode`, `clearable`, `loading`, `size`, `status`, `disabled`, `readOnly`.
+2. **`PiNationalitySelect`:** `value`, `onChanged`, `useAlpha3`, `preferredCountries`, `locale`, `showFlag`, `clearable`, `loading`, `size`, `status`, `disabled`, `readOnly`.
+3. **`PiPhoneInput`:** composite dial-code `PiSelect` + offline `AsYouType` / E.164 phone field (`value`, `onChanged`, `onPhoneMetaChanged: ValueChanged<PiPhoneValue>`, `onCountryChanged`, `defaultCountry`, `showFlag`, `allowClear`, `loading`, `size`, `status`).
+4. **`PiAddressInput` (alias `PiAddress`) & `PiAddressPicker`:** Vietnam post-2025 2-tier Province + Ward + Street (+ optional `showCountry` international City/State/Postal mode), `loading`, `onFormattedAddressChanged`.
+5. **`PiVnAddressConverter`:** Side-by-side 2-column layout (`>= 768px`, stacking cleanly below `768px`) with Left editable 3-tier selects + Street + bottom `Convert` button (enabled when at least Province & District are selected), Center row-aligned arrows (`Province → Province`, converging `District + Ward → Ward`, `Street → Street`), Right readonly post-2025 2-tier fields + formatted address card + Copy & optional Apply actions, `showDefaultResult` (default `false`), `loading`, and smooth conversion transition.
 
-### `PiCascader`
-Generic multi-column cascading hierarchy selector backed by `PiOverlay`.
-- Model: `PiCascaderOption(value:, label:, children:, disabled:)`
-- Props: `options`, `valuePath`, `onChanged`, `label`, `placeholder`, `separator`, `allowClear`, `disabled`.
-
-### `PiGeoPicker`
-Interactive Vietnam WGS-84 coordinate (`PiGeoCoordinate(latitude:, longitude:)`) selector with crosshair grid and city presets (`provinces`, `locale`, `height`, `onCoordinateChanged`).
-- Helpers: `formatPiCoordinate(coord)`, `projectPiGeoCoordinate(coord, size)`, `unprojectPiGeoOffset(offset, size)`.
+### `PiCascader` & `PiGeoPicker`
+- `PiCascader`: Multi-column cascading hierarchy selector (`40.0` `md` height, `loading`, `options`, `valuePath`, `onChanged`).
+- `PiGeoPicker`: Interactive Vietnam WGS-84 coordinate (`PiGeoCoordinate`) selector across all 34 post-2025 provinces.
 
 ---
 
