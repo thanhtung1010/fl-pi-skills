@@ -117,7 +117,40 @@ Hierarchical navigation trail with optional middle-item collapsing (`maxItems`).
 - **Item model:** `PiBreadcrumbItem(label:, icon:, disabled:, onTap:)`
 
 ### `PiDropdown` & `PiContextMenu`
-- `PiDropdown`: Anchored action menu powered by `PiOverlay` with symmetric float-in/float-out exit animation, shortcuts, icons, dividers, disabled items, and danger styling (`PiDropdownItem`, `PiDropdownChevron`).
+- `PiDropdown`: Anchored action menu powered by `PiOverlay` with symmetric float-in/float-out exit animation, multi-level cascading submenus via `PiDropdownItem.children`, shortcuts, icons, dividers, disabled items, and danger styling (`PiDropdownItem`, `PiDropdownChevron`).
+  - **Cascading Submenus (`PiDropdownItem.children`):** Provide optional `children: List<PiDropdownItem>?` for arbitrary nesting depth. Parent rows render a trailing `PiIcons.chevronRight` indicator, open on `120ms` hover-intent or tap toggle, automatically flip left when overflowing viewport width, animate with `PiMotion`, ignore hover/tap/keyboard expansion when `disabled: true`, and support `ArrowRight` (open submenu), `ArrowLeft`/`Escape` (dismiss active submenu level), and `Enter`/tap on leaf items to invoke `onSelect` and close all overlay levels cleanly.
+
+```dart
+PiDropdown(
+  onSelect: (PiDropdownItem item) {},
+  items: const <PiDropdownItem>[
+    PiDropdownItem(id: '1', label: '1st menu item'),
+    PiDropdownItem(
+      id: 'sub',
+      label: 'sub menu',
+      children: <PiDropdownItem>[
+        PiDropdownItem(id: '3', label: '3rd menu item'),
+        PiDropdownItem(id: '4', label: '4th menu item'),
+      ],
+    ),
+    PiDropdownItem(
+      id: 'disabled-sub',
+      label: 'disabled sub menu',
+      disabled: true,
+      children: <PiDropdownItem>[
+        PiDropdownItem(id: '5', label: '5th menu item'),
+      ],
+    ),
+  ],
+  child: PiButton(
+    label: 'Cascading Menu',
+    variant: PiButtonVariant.outline,
+    trailingIcon: const PiDropdownChevron(),
+    onPressed: () {},
+  ),
+)
+```
+
 - `PiContextMenu` & `showPiContextMenu`: Right-click / long-press floating context menu with symmetric float-in and float-out exit animation before removing the overlay entry.
 
 ### `PiPageHeader`
